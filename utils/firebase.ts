@@ -1,23 +1,18 @@
-import { initializeApp } from "@react-native-firebase/app";
+import { getApp, getApps, initializeApp } from "@react-native-firebase/app";
 import { getFirestore } from "@react-native-firebase/firestore";
 
-//Fixes app error but breaks queries
-// import { initializeApp } from "firebase/app";
-// import { getFirestore } from "firebase/firestore";
-
 const firebaseConfig = {
-  apiKey: "AIzaSyBpyCcLHBd2garHkY8FtMcRJxykPEZaxoY",
-  authDomain: "karalocke-react-native.firebaseapp.com",
-  projectId: "karalocke-react-native",
-  storageBucket: "karalocke-react-native.firebasestorage.app",
-  messagingSenderId: "867427103033",
-  appId: "1:867427103033:web:b81e96d09ff6696135b8e8",
-  measurementId: "G-CTN6KQVMXJ",
-  databaseURL: "",
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY ?? "",
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN ?? "",
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID ?? "",
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET ?? "",
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID ?? "",
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID ?? "",
+  measurementId: process.env.EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID ?? "",
+  databaseURL: process.env.EXPO_PUBLIC_FIREBASE_DATABASE_URL ?? "",
 };
 
-//Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const app = !getApps().length ? await initializeApp(firebaseConfig) : getApp();
 const db = getFirestore(app);
 
 export { db };

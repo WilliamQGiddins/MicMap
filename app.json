@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "KaraokeFinder",
-    "slug": "KaraokeFinder",
+    "name": "MicMap",
+    "slug": "MicMap",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "karaokefinder",
+    "scheme": "micMap",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -19,7 +19,9 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.karalocke.app",
+      "googleServicesFile": "./android/app/google-services.json"
     },
     "web": {
       "output": "static",
@@ -39,11 +41,19 @@
           }
         }
       ],
+      "react-native-google-mobile-ads",
       "@react-native-firebase/app"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "63d09f2e-4916-4f73-9391-17f92c78f439"
+      }
+    },
+    "owner": "giddins"
   }
 }

@@ -1,19 +1,38 @@
 import "@/utils/firebase";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
+import { useEffect } from "react";
+import mobileAds from "react-native-google-mobile-ads";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 
 const queryClient = new QueryClient();
 
 export default function RootLayout() {
+  useEffect(() => {
+    mobileAds().initialize();
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <SafeAreaProvider>
-        <Stack>
+        <Stack
+          screenOptions={{
+            headerStyle: {
+              backgroundColor: "#2f1b53",
+            },
+            headerTintColor: "#ffe66d",
+            headerTitleStyle: {
+              fontWeight: "700",
+            },
+            contentStyle: {
+              backgroundColor: "#120a24",
+            },
+          }}
+        >
           <Stack.Screen
             name="index"
-            options={{ headerShown: true, headerTitle: "Karaoke Finder" }}
+            options={{ headerShown: false, headerTitle: "Mic Map" }}
           />
           <Stack.Screen
             name="add-song"
@@ -27,7 +46,7 @@ export default function RootLayout() {
             name="add-location"
             options={{
               headerShown: true,
-              headerTitle: "Add Location",
+              headerTitle: "Add Venue",
               presentation: "modal",
             }}
           />

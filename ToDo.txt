@@ -1,20 +1,22 @@
 DONE Create Database and populate sample places with songs to search
-Later Install IOS and Android Configs for app
 Done Revamp DB schema to allow users to add to DB without needing certain attributes
 DONE Update dialog for song and location submission
 DONE Add functionality to add songs and locations to DB
 DONE Can add songs to karaoke location and add location to a song
-- Change input fields that shouldnt be text like State, City etc
-- Create ability to search if song appears in db before adding it again
+Done Change input fields that shouldnt be text like State, City etc
+Done Add filter by state 
 DONE Create Search Component with Search and a List for finding Karaoke Places with searched for song
-- Fix searching capability by using elasticsearch or some text based search engine
-- Update search to filter by state and city
-- Update UI
-- Determine what places have what machines
-- Populate DB with songList based on locations machine
+DONE Figure out if seearching by state should apply to songs too if so update query
+Done Update UI
+
+Later Install IOS and Android Configs for app
+Later Create ability to search if song appears in db before adding it again (https://extensions.dev/extensions/elastic/firestore-elastic-app-search)
+Later Fix searching capability by using elasticsearch or some text based search engine
+Out of Scope Populate DB with songList based on locations machine
+
+- Add Ads
 - Test
 - Publish
-
 
 EXTRA
 - Create Map Component for finding Karaoke Places within a certain distance from user
@@ -26,3 +28,6 @@ Known problems
 - Router back doesnt update the page
 - searching is extremely strict
 - No way of preventing duplicates
+- No song searching or text searching
+- No individual song adding
+- Location should Venue
